@@ -2,9 +2,9 @@ import type { MetadataRoute } from "next"
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Magic Counter PWA",
-    short_name: "MagicCounter",
-    description: "Contador de vida para Magic: The Gathering e outros jogos",
+    name: "Game Counter BR",
+    short_name: "Game Counter BR",
+    description: "Contador de vida para Magic: The Gathering e outros jogos de tabuleiro",
     start_url: "/",
     display: "standalone",
     background_color: "#030712",

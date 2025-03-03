@@ -2,7 +2,7 @@
 import { motion } from "framer-motion"
 import { Card, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
-import { Moon, Sun, Sparkles, Sword, Timer, Dice6, Zap, Hash } from "lucide-react"
+import { Moon, Sun, Sparkles, Sword, Timer, Dice6, Zap, Hash, Table } from "lucide-react"
 import { useTheme } from "@/components/theme-provider"
 import Link from "next/link"
 import Image from "next/image"
@@ -52,7 +52,7 @@ const games = [
     id: "score",
     name: "Contador de Pontos",
     description: "Contador de pontos de RPG",
-    icon: <Hash className="h-6 w-6" />,
+    icon: <Table className="h-6 w-6" />,
     color: "from-red-500 to-green-600",
     href: "/score",
   },
@@ -62,7 +62,7 @@ export default function Home() {
   const { theme, setTheme } = useTheme()
 
   return (
-    <div className="container max-w-4xl mx-auto py-10 px-4">
+    <div className="container min-h-screen max-w-4xl mx-auto py-10 px-4">
       <div className="flex justify-between items-center mb-8">
         <h1 className="text-3xl font-bold flex items-center gap-2">
           {/* <Image src="/icon-512x512.png" alt="Game Counter BR" width={32} height={32} /> */}
@@ -74,7 +74,7 @@ export default function Home() {
         </Button>
       </div>
 
-      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 ">
         {games.map((game) => (
           <motion.div
             key={game.id}

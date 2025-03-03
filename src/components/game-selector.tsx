@@ -19,7 +19,7 @@ export default function GameSelector() {
   }
 
   return (
-    <div className="container max-w-md mx-auto py-10">
+    <div className="container min-h-screen max-w-md mx-auto py-10">
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
         <div className="flex justify-end mb-4">
           <Button variant="ghost" size="icon" onClick={() => setTheme(theme === "dark" ? "light" : "dark")}>

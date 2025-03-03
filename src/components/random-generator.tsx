@@ -8,9 +8,11 @@ import { Card } from "@/components/ui/card"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import GameHeader from "@/components/layout/game-header"
 import { motion } from "framer-motion"
-import { Dice1Icon as Dice, List } from "lucide-react"
+import { Dice1Icon as Dice, List, Moon, Sun } from "lucide-react"
+import { useTheme } from "./theme-provider"
 
 export default function RandomGenerator() {
+  const { theme, setTheme } = useTheme()
   const [singleMin, setSingleMin] = useState(1)
   const [singleMax, setSingleMax] = useState(100)
   const [singleResult, setSingleResult] = useState<number | null>(null)
@@ -54,8 +56,12 @@ export default function RandomGenerator() {
   }
 
   return (
-    <div className="container max-w-md mx-auto py-4 px-4">
-      <GameHeader title="Gerador de Números Aleatórios" />
+    <div className="container min-h-screen max-w-md mx-auto py-4 px-4">
+      <GameHeader title="Gerador de Números Aleatórios">
+          <Button variant="ghost" size="icon" className="ml-10" onClick={() => setTheme(theme === "dark" ? "light" : "dark")}>
+            {theme === "dark" ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
+          </Button>
+      </GameHeader>
 
       <Tabs defaultValue="single" className="space-y-4">
         <TabsList className="grid grid-cols-2">

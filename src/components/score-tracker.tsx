@@ -4,12 +4,13 @@ import { useState } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
-import { Plus, Minus, X, Settings2, Save } from "lucide-react"
+import { Plus, Minus, X, Settings2, Save, Moon, Sun } from "lucide-react"
 import GameHeader from "@/components/layout/game-header"
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 import { Label } from "@/components/ui/label"
 import { Switch } from "@/components/ui/switch"
 import { cn } from "@/lib/utils"
+import { useTheme } from "./theme-provider"
 
 // Atributos padrão disponíveis
 const defaultAttributes = [
@@ -44,6 +45,7 @@ export default function ScoreTracker() {
   const [showSettings, setShowSettings] = useState(false)
   const [newAttributeName, setNewAttributeName] = useState("")
   const [newAttributeIcon, setNewAttributeIcon] = useState("")
+  const { theme, setTheme } = useTheme()
 
   const addPlayer = () => {
     const newPlayer: Player = {
@@ -99,9 +101,14 @@ export default function ScoreTracker() {
   return (
     <div className="container max-w-4xl mx-auto py-4 min-h-screen">
       <GameHeader title="Marcador de Pontos para RPG e Jogos">
-        <Button variant="ghost" size="icon" onClick={() => setShowSettings(true)}>
-          <Settings2 className="h-5 w-5" />
-        </Button>
+        <div className="flex justify-between items-center gap-4">
+          <Button variant="ghost" size="icon" onClick={() => setTheme(theme === "dark" ? "light" : "dark")}>
+            {theme === "dark" ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
+          </Button>
+          <Button variant="ghost" size="icon" onClick={() => setShowSettings(true)}>
+            <Settings2 className="h-5 w-5" />
+          </Button>
+        </div>
       </GameHeader>
 
       <div className="space-y-4">

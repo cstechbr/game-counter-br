@@ -5,6 +5,8 @@ import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Card } from "@/components/ui/card"
 import DiceCanvas from "@/components/dice-canvas"
 import GameHeader from "@/components/layout/game-header"
+import { useTheme } from "./theme-provider"
+import { Moon, Sun } from "lucide-react"
 
 const diceTypes = [
   { sides: 4, name: "d4" },
@@ -20,6 +22,7 @@ export default function DiceRoller() {
   const [result, setResult] = useState<number | null>(null)
   const [rolling, setRolling] = useState(false)
   const [history, setHistory] = useState<{ type: number; result: number }[]>([])
+  const { theme, setTheme } = useTheme()
 
   const rollDice = () => {
     if (rolling) return
@@ -45,7 +48,11 @@ export default function DiceRoller() {
 
   return (
     <div className="container max-w-4xl mx-auto py-4 min-h-screen flex flex-col">
-      <GameHeader title="Rolador de Dados" />
+      <GameHeader title="Rolador de Dados">
+          <Button variant="ghost" size="icon" onClick={() => setTheme(theme === "dark" ? "light" : "dark")}>
+            {theme === "dark" ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
+          </Button>
+      </GameHeader>
 
       <div className="flex flex-col flex-1">
         <Tabs defaultValue={`d${selectedDice}`} className="w-full">

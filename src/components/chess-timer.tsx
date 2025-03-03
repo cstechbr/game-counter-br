@@ -4,9 +4,10 @@ import { useState, useEffect } from "react"
 import { motion } from "framer-motion"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
-import { Settings, Play, Pause, RotateCcw, Flag } from "lucide-react"
+import { Settings, Play, Pause, RotateCcw, Flag, Sun, Moon } from "lucide-react"
 import { cn } from "@/lib/utils"
 import GameHeader from "@/components/layout/game-header"
+import { useTheme } from "./theme-provider"
 
 type ChessTimerProps = {}
 
@@ -35,6 +36,7 @@ export default function ChessTimer({}: ChessTimerProps) {
   const [player2Name, setPlayer2Name] = useState("Jogador 2")
   const [gameOver, setGameOver] = useState(false)
   const [showSettings, setShowSettings] = useState(false)
+  const { theme, setTheme } = useTheme()
 
   useEffect(() => {
     let interval: NodeJS.Timeout
@@ -127,9 +129,12 @@ export default function ChessTimer({}: ChessTimerProps) {
   return (
     <div className="container max-w-md mx-auto py-4 min-h-screen flex flex-col">
       <GameHeader title="Timer de Xadrez">
-        <Button variant="ghost" size="icon" onClick={() => setShowSettings(true)}>
+        {/* <Button variant="ghost" size="icon" onClick={() => setShowSettings(true)}>
           <Settings className="h-5 w-5" />
-        </Button>
+        </Button> */}
+        <Button variant="ghost" size="icon" onClick={() => setTheme(theme === "dark" ? "light" : "dark")}>
+            {theme === "dark" ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
+          </Button>
       </GameHeader>
 
       <div className="flex-1 flex flex-col gap-4">
@@ -151,7 +156,7 @@ export default function ChessTimer({}: ChessTimerProps) {
             disabled={isRunning}
           />
           <div className="text-4xl font-mono font-bold rotate-180">{formatTime(player2Time)}</div>
-          <div className="text-sm text-muted-foreground rotate-180">Movimentos: {player2Moves}</div>
+          <div className="text-base text-muted-foreground rotate-180">Movimentos: {player2Moves}</div>
         </motion.button>
 
         <div className="flex justify-center gap-2">
@@ -190,7 +195,7 @@ export default function ChessTimer({}: ChessTimerProps) {
             disabled={isRunning}
           />
           <div className="text-4xl font-mono font-bold">{formatTime(player1Time)}</div>
-          <div className="text-sm text-muted-foreground">Movimentos: {player1Moves}</div>
+          <div className="text-base text-muted-foreground">Movimentos: {player1Moves}</div>
         </motion.button>
       </div>
 

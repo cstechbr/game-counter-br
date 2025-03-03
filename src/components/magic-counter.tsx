@@ -24,23 +24,27 @@ import {
   Snowflake,
   Target,
   Skull,
+  Moon,
+  Sun,
 } from "lucide-react"
 import DiceRoller from "@/components/dice-roller"
 import { cn } from "@/lib/utils"
 import GameHeader from "@/components/layout/game-header"
+import TurnTimer from "./turn-timer"
+import { useTheme } from "./theme-provider"
 
 // Tipos de contadores do Magic
 const counterTypes = [
-  { id: "poison", name: "Veneno", icon: <Droplets className="h-3 w-3 text-green-500" /> },
   { id: "commander", name: "Dano de Comandante", icon: <Crown className="h-3 w-3 text-yellow-500" /> },
   { id: "energy", name: "Energia", icon: <Zap className="h-3 w-3 text-blue-500" /> },
-  { id: "experience", name: "Experiência", icon: <Star className="h-3 w-3 text-purple-500" /> },
+  { id: "poison", name: "Veneno", icon: <Droplets className="h-3 w-3 text-green-500" /> },
+  { id: "toxic", name: "Tóxico", icon: <Skull className="h-3 w-3 text-slate-500" /> },
   { id: "shield", name: "Escudo", icon: <Shield className="h-3 w-3 text-gray-500" /> },
-  { id: "loyalty", name: "Lealdade", icon: <Heart className="h-3 w-3 text-red-500" /> },
-  { id: "storm", name: "Tempestade", icon: <Flame className="h-3 w-3 text-orange-500" /> },
-  { id: "ice", name: "Gelo", icon: <Snowflake className="h-3 w-3 text-cyan-500" /> },
-  { id: "aim", name: "Alvo", icon: <Target className="h-3 w-3 text-pink-500" /> },
-  { id: "death", name: "Morte", icon: <Skull className="h-3 w-3 text-slate-500" /> },
+  { id: "proliferate", name: "Proliferar", icon: <Star className="h-3 w-3 text-purple-500" /> },
+  { id: "stunning", name: "Atordoamento", icon: <Target className="h-3 w-3 text-pink-500" /> },
+  // { id: "loyalty", name: "Lealdade", icon: <Heart className="h-3 w-3 text-red-500" /> },
+  // { id: "storm", name: "Tempestade", icon: <Flame className="h-3 w-3 text-orange-500" /> },
+  // { id: "ice", name: "Gelo", icon: <Snowflake className="h-3 w-3 text-cyan-500" /> },
 ]
 
 // Cores do Magic (incluindo tricolores)
@@ -125,6 +129,7 @@ export default function MagicCounter({
   const [colorDialogPlayerId, setColorDialogPlayerId] = useState<number | null>(null)
   const [activeCounters, setActiveCounters] = useState<string[]>(counterTypes.map((c) => c.id))
   const [showCounterSettings, setShowCounterSettings] = useState(false)
+  const { theme, setTheme } = useTheme()
 
   // Inicializar jogadores
   useEffect(() => {
@@ -271,9 +276,14 @@ export default function MagicCounter({
   return (
     <div className="container max-w-4xl mx-auto py-4 min-h-screen flex flex-col">
       <GameHeader title="Magic: The Gathering">
-        <Button variant="ghost" size="icon" onClick={() => setShowCounterSettings(true)}>
-          <Settings className="h-5 w-5" />
-        </Button>
+        <div className="flex justify-between items-center gap-4">
+          <Button variant="ghost" size="icon" onClick={() => setTheme(theme === "dark" ? "light" : "dark")}>
+            {theme === "dark" ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
+          </Button>
+          <Button variant="ghost" size="icon" onClick={() => setShowCounterSettings(true)}>
+            <Settings className="h-5 w-5" />
+          </Button>
+        </div>
       </GameHeader>
 
       <div className="mb-4">
@@ -317,6 +327,7 @@ export default function MagicCounter({
         <TabsList className="grid grid-cols-2">
           <TabsTrigger value="counter">Contador</TabsTrigger>
           <TabsTrigger value="dice">Dados</TabsTrigger>
+          {/* <TabsTrigger value="turntimer">Turno Timer</TabsTrigger> */}
         </TabsList>
 
         <TabsContent value="counter" className="flex-1 flex flex-col">
@@ -449,6 +460,9 @@ export default function MagicCounter({
         <TabsContent value="dice" className="flex-1">
           <DiceRoller />
         </TabsContent>
+        {/* <TabsContent value="turntimer" className="flex-1">
+          <TurnTimer players={[]}/>
+        </TabsContent> */}
       </Tabs>
 
       <Dialog open={colorDialogPlayerId !== null} onOpenChange={() => setColorDialogPlayerId(null)}>

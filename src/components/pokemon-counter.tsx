@@ -5,7 +5,8 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Card } from "@/components/ui/card"
 import GameHeader from "@/components/layout/game-header"
-import { Plus, Minus, Heart, Zap } from "lucide-react"
+import { Plus, Minus, Heart, Zap, Sun, Moon } from "lucide-react"
+import { useTheme } from "./theme-provider"
 
 // Tipos de energia do Pokémon TCG
 const energyTypes = [
@@ -41,6 +42,7 @@ interface Player {
 }
 
 export default function PokemonCounter() {
+  const { theme, setTheme } = useTheme()
   const [players, setPlayers] = useState<Player[]>([
     {
       id: 1,
@@ -129,8 +131,12 @@ export default function PokemonCounter() {
   }
 
   return (
-    <div className="container max-w-4xl mx-auto py-4 px-4">
-      <GameHeader title="Pokémon TCG Counter" />
+    <div className="container min-h-screen max-w-4xl mx-auto py-4 px-4">
+      <GameHeader title="Pokémon TCG Counter">
+          <Button variant="ghost" size="icon" onClick={() => setTheme(theme === "dark" ? "light" : "dark")}>
+            {theme === "dark" ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
+          </Button>
+      </GameHeader>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
         {players.map((player) => (
