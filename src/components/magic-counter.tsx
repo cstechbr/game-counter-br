@@ -333,10 +333,11 @@ export default function MagicCounter({
           </div>
 
           <div
-            className={cn(
-              "grid gap-4 flex-1",
-              players.length <= 2 ? "grid-cols-1" : players.length <= 4 ? "grid-cols-2" : "grid-cols-3",
-            )}
+            // className={cn(
+            //   "grid gap-4 flex-1",
+            //   players.length <= 2 ? "grid-cols-1" : players.length <= 4 ? "grid-cols-2" : "grid-cols-3",
+            // )}
+            className="flex flex-col justify-center gap-4"
           >
             {players.map((player) => (
               <motion.div

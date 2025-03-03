@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   title: "Magic Counter - Contador de Vida para MTG",
   description: "Contador de vida para Magic: The Gathering e outros jogos de tabuleiro",
   icons: {
-    icon: "/favicon.ico",
+    icon: "/favicon2.ico",
   }
 }
 

@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button"
 import { Moon, Sun, Sparkles, Sword, Timer, Dice6, Zap, Hash } from "lucide-react"
 import { useTheme } from "@/components/theme-provider"
 import Link from "next/link"
+import Image from "next/image"
 
 const games = [
   {
@@ -64,8 +65,9 @@ export default function Home() {
     <div className="container max-w-4xl mx-auto py-10 px-4">
       <div className="flex justify-between items-center mb-8">
         <h1 className="text-3xl font-bold flex items-center gap-2">
+          {/* <Image src="/icon-512x512.png" alt="Game Counter BR" width={32} height={32} /> */}
           <Sparkles className="h-8 w-8 text-primary" />
-          Game Counter
+          Game Counter BR
         </h1>
         <Button variant="ghost" size="icon" onClick={() => setTheme(theme === "dark" ? "light" : "dark")}>
           {theme === "dark" ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
