@@ -2,7 +2,7 @@
 # yarn lockfile v1
 
 
-"@3d-dice/dice-box-threejs@^1.0.8":
+"@3d-dice/dice-box-threejs@^0.0.12":
   version "0.0.12"
   resolved "https://registry.yarnpkg.com/@3d-dice/dice-box-threejs/-/dice-box-threejs-0.0.12.tgz#0e69ceac4c6238569fb099aea53b6f7394787858"
   integrity sha512-Bau5UizUunZS9+A6zgGeZecEJotSLEI6YvmYTosvvdhRxv92xo89aIvKYQb6xqdx/AqjHdGENJmqBOadlFL9kA==
