@@ -14,7 +14,7 @@ export default function PokemonPage() {
       <Accordion
         type="single"
         collapsible
-        className="mb-8 container max-w-[700px]"
+        className="mb-8 container max-w-[300px] md:max-w-[500px]"
       >
         <AccordionItem value="item-1">
           <AccordionTrigger>Sobre o Contador Pokémon</AccordionTrigger>
@@ -54,7 +54,7 @@ export default function PokemonPage() {
       <Accordion
         type="single"
         collapsible
-        className="mt-8 container max-w-[700px]"
+        className="mt-8 container max-w-[300px] md:max-w-[500px]"
       >
         <AccordionItem value="item-2">
           <AccordionTrigger>Dicas de Uso</AccordionTrigger>

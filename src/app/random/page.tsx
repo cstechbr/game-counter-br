@@ -14,7 +14,7 @@ export default function RandomPage() {
       <Accordion
         type="single"
         collapsible
-        className="mb-8 container max-w-[700px]"
+        className="mb-8 container max-w-[300px] md:max-w-[500px]"
       >
         <AccordionItem value="item-1">
           <AccordionTrigger>O Poder da Aleatoriedade</AccordionTrigger>
@@ -49,7 +49,7 @@ export default function RandomPage() {
       <Accordion
         type="single"
         collapsible
-        className="mt-8 container max-w-[700px]"
+        className="mt-8 container max-w-[300px] md:max-w-[500px]"
       >
         <AccordionItem value="item-2">
           <AccordionTrigger>Usos Criativos</AccordionTrigger>
