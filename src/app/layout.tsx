@@ -27,6 +27,19 @@ export default function RootLayout({
   return (
     <html lang="pt-BR" suppressHydrationWarning>
       <head>
+        <Script
+          strategy="afterInteractive"
+          src="https://www.googletagmanager.com/gtag/js?id=G-0QD3GEC1BQ"
+        ></Script>
+        <Script id="google-analytics" strategy="afterInteractive">
+          {`
+				window.dataLayer = window.dataLayer || [];
+				function gtag(){dataLayer.push(arguments);}
+				gtag('js', new Date());
+
+				gtag('config', 'G-0QD3GEC1BQ');
+			`}
+        </Script>
         {/* Google AdSense */}
         <Script
           id="google-adsense"
