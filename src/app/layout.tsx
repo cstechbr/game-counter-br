@@ -28,6 +28,18 @@ export default function RootLayout({
     <html lang="pt-BR" suppressHydrationWarning>
       <head>
         <Script
+          src="https://cdn.jsdelivr.net/npm/three@0.132.2/build/three.min.js"
+          strategy="beforeInteractive"
+        />
+        <Script
+          src="https://cdn.jsdelivr.net/npm/cannon@0.6.2/build/cannon.min.js"
+          strategy="beforeInteractive"
+        />
+        <Script
+          src="https://cdn.jsdelivr.net/npm/threejs-dice@1.1.0/lib/dice.js"
+          strategy="beforeInteractive"
+        />
+        <Script
           strategy="afterInteractive"
           src="https://www.googletagmanager.com/gtag/js?id=G-0QD3GEC1BQ"
         ></Script>

@@ -440,7 +440,7 @@ export default function MagicCounter({
         </TabsList>
 
         <TabsContent value="counter" className="flex-1 flex flex-col">
-          <div className="flex justify-center items-center gap-6 mb-4">
+          <div className="flex flex-wrap justify-center items-center gap-2 mb-4">
             <Button
               variant="outline"
               size="sm"

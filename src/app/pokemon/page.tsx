@@ -54,6 +54,7 @@ export default function PokemonPage() {
       <Accordion
         type="single"
         collapsible
+        defaultValue="item-2"
         className="mt-8 container max-w-[300px] md:max-w-[500px]"
       >
         <AccordionItem value="item-2">

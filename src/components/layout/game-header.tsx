@@ -15,7 +15,7 @@ export default function GameHeader({ title, children }: GameHeaderProps) {
   const router = useRouter();
 
   return (
-    <header className="flex w-full min-w-[430px] md:min-w-[500px] h-full items-center justify-between mb-4 p-4">
+    <header className="flex w-full min-w-[310px] md:min-w-[500px] h-full items-center justify-between mb-4 p-4">
       <Button variant="ghost" size="icon" onClick={() => router.push("/")}>
         <ArrowLeft className="h-6 w-6" />
       </Button>

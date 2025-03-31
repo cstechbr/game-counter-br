@@ -51,6 +51,7 @@ export default function MagicPage() {
         type="single"
         collapsible
         className="mt-8 container max-w-[300px] md:max-w-[500px]"
+        defaultValue="item-3"
       >
         <AccordionItem value="item-3">
           <AccordionTrigger>Dicas de Uso</AccordionTrigger>

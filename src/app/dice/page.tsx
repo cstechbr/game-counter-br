@@ -1,4 +1,5 @@
-import DiceRoller from "@/components/dice-roller";
+import DiceDebug from "@/components/dice-debug";
+import DiceRoller3D from "@/components/dice-roller-3d";
 import {
   Accordion,
   AccordionContent,
@@ -9,11 +10,17 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 export default function DicePage() {
   return (
-    <div className="flex flex-col items-center justify-center gap-4">
-      <DiceRoller />
+    <div className="flex flex-col items-center justify-center gap-8 py-8">
+      <h1 className="text-3xl font-bold text-center">Rolador de Dados 3D</h1>
+
+      <DiceDebug />
+
+      <DiceRoller3D />
+
       <Accordion
         type="single"
         collapsible
+        defaultValue="item-1"
         className="mb-8 container max-w-[300px] md:max-w-[500px]"
       >
         <AccordionItem value="item-1">
@@ -51,6 +58,7 @@ export default function DicePage() {
           </AccordionContent>
         </AccordionItem>
       </Accordion>
+
       <Accordion
         type="single"
         collapsible

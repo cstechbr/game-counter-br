@@ -14,6 +14,7 @@ export default function ChessPage() {
       <Accordion
         type="single"
         collapsible
+        defaultValue="item-1"
         className="mb-8 container max-w-[300px] md:max-w-[500px]"
       >
         <AccordionItem value="item-1">
