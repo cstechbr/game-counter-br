@@ -12,9 +12,8 @@ export default function ScorePage() {
     <div className="flex items-center justify-center flex-col gap-4">
       <ScoreTracker />
       <Accordion
-        type="single"
-        collapsible
-        defaultValue="item-1"
+        type="multiple"
+        defaultValue={["item-1"]}
         className="mb-8 container max-w-[300px] md:max-w-[500px]"
       >
         <AccordionItem value="item-1">
@@ -51,8 +50,8 @@ export default function ScorePage() {
         </AccordionItem>
       </Accordion>
       <Accordion
-        type="single"
-        collapsible
+        type="multiple"
+        defaultValue={["item-2"]}
         className="mt-8 container max-w-[300px] md:max-w-[500px]"
       >
         <AccordionItem value="item-2">

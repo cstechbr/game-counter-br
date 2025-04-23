@@ -48,10 +48,9 @@ export default function MagicPage() {
       </Accordion> */}
 
       <Accordion
-        type="single"
-        collapsible
+        type="multiple"
+        defaultValue={["item-3"]}
         className="mt-8 container max-w-[300px] md:max-w-[500px]"
-        defaultValue="item-3"
       >
         <AccordionItem value="item-3">
           <AccordionTrigger>Dicas de Uso</AccordionTrigger>
@@ -88,8 +87,8 @@ export default function MagicPage() {
         </AccordionItem>
       </Accordion>
       <Accordion
-        type="single"
-        collapsible
+        type="multiple"
+        defaultValue={["item-1"]}
         className="mb-8 container max-w-[300px] md:max-w-[500px]"
       >
         <AccordionItem value="item-1">

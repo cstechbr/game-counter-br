@@ -12,9 +12,8 @@ export default function RandomPage() {
     <div className="flex flex-col items-center justify-center gap-4">
       <RandomGenerator />
       <Accordion
-        type="single"
-        collapsible
-        defaultValue="item-1"
+        type="multiple"
+        defaultValue={["item-1"]}
         className="mb-8 container max-w-[300px] md:max-w-[500px]"
       >
         <AccordionItem value="item-1">
@@ -48,8 +47,8 @@ export default function RandomPage() {
         </AccordionItem>
       </Accordion>
       <Accordion
-        type="single"
-        collapsible
+        type="multiple"
+        defaultValue={["item-2"]}
         className="mt-8 container max-w-[300px] md:max-w-[500px]"
       >
         <AccordionItem value="item-2">

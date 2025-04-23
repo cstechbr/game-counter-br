@@ -12,8 +12,8 @@ export default function PokemonPage() {
     <div className="flex flex-col items-center justify-between gap-4">
       <PokemonCounter />
       <Accordion
-        type="single"
-        collapsible
+        type="multiple"
+        defaultValue={["item-1"]}
         className="mb-8 container max-w-[300px] md:max-w-[500px]"
       >
         <AccordionItem value="item-1">
@@ -52,9 +52,8 @@ export default function PokemonPage() {
         </AccordionItem>
       </Accordion>
       <Accordion
-        type="single"
-        collapsible
-        defaultValue="item-2"
+        type="multiple"
+        defaultValue={["item-2"]}
         className="mt-8 container max-w-[300px] md:max-w-[500px]"
       >
         <AccordionItem value="item-2">
