@@ -20,7 +20,7 @@ export default function GameHeader({ title, children }: GameHeaderProps) {
         <ArrowLeft className="h-6 w-6" />
       </Button>
       <h1 className="text-lg md:text-xl font-bold">{title}</h1>
-      <div className="w-10">{children}</div>
+      <div className="w-[130px]">{children}</div>
     </header>
   );
 }

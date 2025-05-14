@@ -1,3 +1,4 @@
+'use client'
 import DiceDebug from "@/components/dice-debug";
 import DiceRoller3D from "@/components/dice-roller-3d";
 import {
