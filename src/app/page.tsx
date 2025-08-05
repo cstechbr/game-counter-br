@@ -13,14 +13,11 @@ import {
   Sun,
   Sparkles,
   Shell,
-  HandMetal,
-  Sword,
   Timer,
   Dice6,
   Zap,
   Hash,
   Table,
-  Boxes,
 } from "lucide-react";
 import { useTheme } from "@/components/theme-provider";
 import Link from "next/link";
@@ -37,7 +34,7 @@ const games = [
   // },
   {
     id: "magic",
-    name: "Magic The Gathering",
+    name: "Magic The Gathering           ",
     description: "Contador de vida e dados para Magic",
     icon: <Shell className="h-6 w-6" />,
     color: "from-violet-500 to-purple-600",
