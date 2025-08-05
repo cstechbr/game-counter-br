@@ -8,15 +8,36 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import DiceRoller from "@/components/dice-roller";
+import GameHeader from "@/components/layout/game-header";
+import { Button } from "@/components/ui/button";
+import { useTheme } from "../../components/theme-provider";
+import { Moon, Sun } from "lucide-react";
 
 export default function DicePage() {
+  const { theme, setTheme } = useTheme();
   return (
     <div className="flex flex-col items-center justify-center gap-8 py-8">
-      <h1 className="text-3xl font-bold text-center">Rolador de Dados 3D</h1>
+      <div className="flex flex-col items-center justify-center ">
 
-      <DiceDebug />
+      <GameHeader title="Rolador de Dados 3D">
+          <Button
+            variant="ghost"
+            size="icon"
+            onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+          >
+            {theme === "dark" ? (
+              <Sun className="h-3 w-3" />
+            ) : (
+              <Moon className="h-3 w-3" />
+            )}
+          </Button>
+      </GameHeader>
+      </div>
+      {/* <DiceDebug /> */}
 
-      <DiceRoller3D />
+      {/* <DiceRoller3D /> */}
+      <DiceRoller />
 
       <Accordion
         type="multiple"

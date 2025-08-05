@@ -37,7 +37,7 @@ const games = [
   // },
   {
     id: "magic",
-    name: "Magic: The Gathering",
+    name: "Magic The Gathering",
     description: "Contador de vida e dados para Magic",
     icon: <Shell className="h-6 w-6" />,
     color: "from-violet-500 to-purple-600",

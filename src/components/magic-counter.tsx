@@ -1,19 +1,16 @@
-"use client";
+"use client"
 
-import { useState, useEffect } from "react";
-import { motion } from "framer-motion";
-import { Button } from "@/components/ui/button";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
-import { Label } from "@/components/ui/label";
-import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-import { Input } from "@/components/ui/input";
-import { Checkbox } from "@/components/ui/checkbox";
+import type React from "react"
+
+import { useState, useEffect } from "react"
+import { motion } from "framer-motion"
+import { Button } from "@/components/ui/button"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog"
+import { Label } from "@/components/ui/label"
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
+import { Input } from "@/components/ui/input"
+import { Checkbox } from "@/components/ui/checkbox"
 import {
   Plus,
   Minus,
@@ -25,24 +22,44 @@ import {
   Zap,
   Star,
   Shield,
-  Flame,
-  Snowflake,
   Target,
   Skull,
   Moon,
   Sun,
-} from "lucide-react";
-import DiceRoller from "@/components/dice-roller";
-import { cn } from "@/lib/utils";
+  RotateCcw,
+  User,
+} from "lucide-react"
+import DiceRoller from "@/components/dice-roller"
+import { cn } from "@/lib/utils"
 import GameHeader from "@/components/layout/game-header";
-import TurnTimer from "./turn-timer";
-import { useTheme } from "./theme-provider";
+import { useTheme } from "./theme-provider"
+
+// // Hook simples para tema com persistência
+// const useTheme = () => {
+//   const [theme, setTheme] = useState<"light" | "dark">("light")
+
+//   useEffect(() => {
+//     const savedTheme = localStorage.getItem("magic-counter-theme") as "light" | "dark"
+//     if (savedTheme) {
+//       setTheme(savedTheme)
+//     }
+//   }, [])
+
+//   const updateTheme = (newTheme: "light" | "dark") => {
+//     setTheme(newTheme)
+//     localStorage.setItem("magic-counter-theme", newTheme)
+//   }
+
+//   return { theme, setTheme: updateTheme }
+// }
+
+
 
 // Tipos de contadores do Magic
 const counterTypes = [
   {
     id: "commander",
-    name: "Dano de Comandante",
+    name: "Comandante",
     icon: <Crown className="h-3 w-3 text-yellow-500" />,
   },
   {
@@ -72,15 +89,12 @@ const counterTypes = [
   },
   {
     id: "stunning",
-    name: "Atordoamento",
+    name: "Atordoar",
     icon: <Target className="h-3 w-3 text-pink-500" />,
   },
-  // { id: "loyalty", name: "Lealdade", icon: <Heart className="h-3 w-3 text-red-500" /> },
-  // { id: "storm", name: "Tempestade", icon: <Flame className="h-3 w-3 text-orange-500" /> },
-  // { id: "ice", name: "Gelo", icon: <Snowflake className="h-3 w-3 text-cyan-500" /> },
-];
+]
 
-// Cores do Magic (incluindo tricolores)
+// Todas as combinações de cores do Magic
 const magicColors = [
   // Monocores
   { id: "white", name: "Branco", color: "#f9fafb", textColor: "#1f2937" },
@@ -90,68 +104,18 @@ const magicColors = [
   { id: "green", name: "Verde", color: "#15803d", textColor: "#ffffff" },
 
   // Guildas (Bicores)
-  {
-    id: "azorius",
-    name: "Azorius (W/U)",
-    color: "linear-gradient(135deg, #f9fafb, #1d4ed8)",
-    textColor: "#ffffff",
-  },
-  {
-    id: "dimir",
-    name: "Dimir (U/B)",
-    color: "linear-gradient(135deg, #1d4ed8, #1f2937)",
-    textColor: "#ffffff",
-  },
-  {
-    id: "rakdos",
-    name: "Rakdos (B/R)",
-    color: "linear-gradient(135deg, #1f2937, #dc2626)",
-    textColor: "#ffffff",
-  },
-  {
-    id: "gruul",
-    name: "Gruul (R/G)",
-    color: "linear-gradient(135deg, #dc2626, #15803d)",
-    textColor: "#ffffff",
-  },
-  {
-    id: "selesnya",
-    name: "Selesnya (G/W)",
-    color: "linear-gradient(135deg, #15803d, #f9fafb)",
-    textColor: "#1f2937",
-  },
-  {
-    id: "orzhov",
-    name: "Orzhov (W/B)",
-    color: "linear-gradient(135deg, #f9fafb, #1f2937)",
-    textColor: "#ffffff",
-  },
-  {
-    id: "izzet",
-    name: "Izzet (U/R)",
-    color: "linear-gradient(135deg, #1d4ed8, #dc2626)",
-    textColor: "#ffffff",
-  },
-  {
-    id: "golgari",
-    name: "Golgari (B/G)",
-    color: "linear-gradient(135deg, #1f2937, #15803d)",
-    textColor: "#ffffff",
-  },
-  {
-    id: "boros",
-    name: "Boros (R/W)",
-    color: "linear-gradient(135deg, #dc2626, #f9fafb)",
-    textColor: "#1f2937",
-  },
-  {
-    id: "simic",
-    name: "Simic (G/U)",
-    color: "linear-gradient(135deg, #15803d, #1d4ed8)",
-    textColor: "#ffffff",
-  },
+  { id: "azorius", name: "Azorius (W/U)", color: "linear-gradient(135deg, #f9fafb, #1d4ed8)", textColor: "#ffffff" },
+  { id: "dimir", name: "Dimir (U/B)", color: "linear-gradient(135deg, #1d4ed8, #1f2937)", textColor: "#ffffff" },
+  { id: "rakdos", name: "Rakdos (B/R)", color: "linear-gradient(135deg, #1f2937, #dc2626)", textColor: "#ffffff" },
+  { id: "gruul", name: "Gruul (R/G)", color: "linear-gradient(135deg, #dc2626, #15803d)", textColor: "#ffffff" },
+  { id: "selesnya", name: "Selesnya (G/W)", color: "linear-gradient(135deg, #15803d, #f9fafb)", textColor: "#1f2937" },
+  { id: "orzhov", name: "Orzhov (W/B)", color: "linear-gradient(135deg, #f9fafb, #1f2937)", textColor: "#ffffff" },
+  { id: "izzet", name: "Izzet (U/R)", color: "linear-gradient(135deg, #1d4ed8, #dc2626)", textColor: "#ffffff" },
+  { id: "golgari", name: "Golgari (B/G)", color: "linear-gradient(135deg, #1f2937, #15803d)", textColor: "#ffffff" },
+  { id: "boros", name: "Boros (R/W)", color: "linear-gradient(135deg, #dc2626, #f9fafb)", textColor: "#1f2937" },
+  { id: "simic", name: "Simic (G/U)", color: "linear-gradient(135deg, #15803d, #1d4ed8)", textColor: "#ffffff" },
 
-  // Shards e Wedges (Tricolores)
+  // Shards (Tricolores)
   {
     id: "bant",
     name: "Bant (W/U/G)",
@@ -178,27 +142,102 @@ const magicColors = [
   },
   {
     id: "naya",
-    name: "Naya (W/R/G)",
-    color: "linear-gradient(135deg, #f9fafb, #dc2626, #15803d)",
+    name: "Naya (R/G/W)",
+    color: "linear-gradient(135deg, #dc2626, #15803d, #f9fafb)",
     textColor: "#ffffff",
   },
-];
+
+  // Wedges (Tricolores)
+  {
+    id: "abzan",
+    name: "Abzan (W/B/G)",
+    color: "linear-gradient(135deg, #f9fafb, #1f2937, #15803d)",
+    textColor: "#ffffff",
+  },
+  {
+    id: "jeskai",
+    name: "Jeskai (U/R/W)",
+    color: "linear-gradient(135deg, #1d4ed8, #dc2626, #f9fafb)",
+    textColor: "#ffffff",
+  },
+  {
+    id: "sultai",
+    name: "Sultai (B/G/U)",
+    color: "linear-gradient(135deg, #1f2937, #15803d, #1d4ed8)",
+    textColor: "#ffffff",
+  },
+  {
+    id: "mardu",
+    name: "Mardu (R/W/B)",
+    color: "linear-gradient(135deg, #dc2626, #f9fafb, #1f2937)",
+    textColor: "#ffffff",
+  },
+  {
+    id: "temur",
+    name: "Temur (G/U/R)",
+    color: "linear-gradient(135deg, #15803d, #1d4ed8, #dc2626)",
+    textColor: "#ffffff",
+  },
+
+  // Quadricolores
+  {
+    id: "chaos",
+    name: "Chaos (U/B/R/G)",
+    color: "linear-gradient(135deg, #1d4ed8, #1f2937, #dc2626, #15803d)",
+    textColor: "#ffffff",
+  },
+  {
+    id: "aggression",
+    name: "Aggression (B/R/G/W)",
+    color: "linear-gradient(135deg, #1f2937, #dc2626, #15803d, #f9fafb)",
+    textColor: "#ffffff",
+  },
+  {
+    id: "altruism",
+    name: "Altruism (R/G/W/U)",
+    color: "linear-gradient(135deg, #dc2626, #15803d, #f9fafb, #1d4ed8)",
+    textColor: "#ffffff",
+  },
+  {
+    id: "growth",
+    name: "Growth (G/W/U/B)",
+    color: "linear-gradient(135deg, #15803d, #f9fafb, #1d4ed8, #1f2937)",
+    textColor: "#ffffff",
+  },
+  {
+    id: "artifice",
+    name: "Artifice (W/U/B/R)",
+    color: "linear-gradient(135deg, #f9fafb, #1d4ed8, #1f2937, #dc2626)",
+    textColor: "#ffffff",
+  },
+
+  // Pentacolor
+  {
+    id: "wubrg",
+    name: "WUBRG (Todas)",
+    color: "linear-gradient(135deg, #f9fafb, #1d4ed8, #1f2937, #dc2626, #15803d)",
+    textColor: "#ffffff",
+  },
+
+  // Incolores
+  { id: "colorless", name: "Incolor", color: "#6b7280", textColor: "#ffffff" },
+]
 
 interface Player {
-  id: number;
-  name: string;
-  life: number;
-  counters: { id: string; value: number }[];
-  color: (typeof magicColors)[0];
-  commander1?: string;
-  commander2?: string;
+  id: number
+  name: string
+  life: number
+  counters: { id: string; value: number }[]
+  color: (typeof magicColors)[0]
+  commander1?: string
+  commander2?: string
 }
 
 interface MagicCounterProps {
-  gameMode: "standard" | "commander";
-  startingLife: number;
-  onGameModeChange: (mode: "standard" | "commander") => void;
-  onStartingLifeChange: (life: number) => void;
+  gameMode: "standard" | "commander"
+  startingLife: number
+  onGameModeChange: (mode: "standard" | "commander") => void
+  onStartingLifeChange: (life: number) => void
 }
 
 export default function MagicCounter({
@@ -207,36 +246,67 @@ export default function MagicCounter({
   onGameModeChange,
   onStartingLifeChange,
 }: MagicCounterProps) {
-  const [players, setPlayers] = useState<Player[]>([]);
-  const [activeTab, setActiveTab] = useState("counter");
-  const [colorDialogPlayerId, setColorDialogPlayerId] = useState<number | null>(
-    null
-  );
-  const [activeCounters, setActiveCounters] = useState<string[]>(
-    counterTypes.map((c) => c.id)
-  );
-  const [showCounterSettings, setShowCounterSettings] = useState(false);
+  const [players, setPlayers] = useState<Player[]>([])
+  const [activeTab, setActiveTab] = useState("counter")
+  const [colorDialogPlayerId, setColorDialogPlayerId] = useState<number | null>(null)
+  const [commanderDialogPlayerId, setCommanderDialogPlayerId] = useState<number | null>(null)
+  const [activeCounters, setActiveCounters] = useState<string[]>(["commander", "poison"])
+  const [showCounterSettings, setShowCounterSettings] = useState(false)
   const { theme, setTheme } = useTheme();
+
+  // Carregar dados salvos
+  useEffect(() => {
+    const savedData = localStorage.getItem("magic-counter-data")
+    if (savedData) {
+      try {
+        const data = JSON.parse(savedData)
+        if (data.players && Array.isArray(data.players)) {
+          setPlayers(data.players)
+        }
+        if (data.activeCounters && Array.isArray(data.activeCounters)) {
+          setActiveCounters(data.activeCounters)
+        }
+      } catch (error) {
+        console.error("Erro ao carregar dados salvos:", error)
+      }
+    }
+  }, [])
+
+  // Salvar dados automaticamente
+  useEffect(() => {
+    if (players.length > 0) {
+      const dataToSave = {
+        players,
+        activeCounters,
+        gameMode,
+        startingLife,
+      }
+      localStorage.setItem("magic-counter-data", JSON.stringify(dataToSave))
+    }
+  }, [players, activeCounters, gameMode, startingLife])
 
   // Inicializar jogadores
   useEffect(() => {
-    setPlayers([
-      {
-        id: 1,
-        name: "Jogador 1",
-        life: startingLife,
-        color: magicColors[0],
-        counters: [],
-      },
-      {
-        id: 2,
-        name: "Jogador 2",
-        life: startingLife,
-        color: magicColors[3],
-        counters: [],
-      },
-    ]);
-  }, [startingLife]);
+    const savedData = localStorage.getItem("magic-counter-data")
+    if (!savedData) {
+      setPlayers([
+        {
+          id: 1,
+          name: "Jogador 1",
+          life: startingLife,
+          color: magicColors[0],
+          counters: [],
+        },
+        {
+          id: 2,
+          name: "Jogador 2",
+          life: startingLife,
+          color: magicColors[3],
+          counters: [],
+        },
+      ])
+    }
+  }, [startingLife])
 
   const updatePlayerLife = (playerId: number, change: number) => {
     setPlayers(
@@ -245,12 +315,12 @@ export default function MagicCounter({
           return {
             ...player,
             life: Math.max(0, player.life + change),
-          };
+          }
         }
-        return player;
-      })
-    );
-  };
+        return player
+      }),
+    )
+  }
 
   const updatePlayerName = (playerId: number, name: string) => {
     setPlayers(
@@ -259,82 +329,71 @@ export default function MagicCounter({
           return {
             ...player,
             name,
-          };
+          }
         }
-        return player;
-      })
-    );
-  };
+        return player
+      }),
+    )
+  }
 
-  const updatePlayerCommander = (
-    playerId: number,
-    commanderNumber: 1 | 2,
-    name: string
-  ) => {
+  const updatePlayerCommander = (playerId: number, commanderNumber: 1 | 2, name: string) => {
     setPlayers(
       players.map((player) => {
         if (player.id === playerId) {
           return {
             ...player,
             [commanderNumber === 1 ? "commander1" : "commander2"]: name,
-          };
+          }
         }
-        return player;
-      })
-    );
-  };
+        return player
+      }),
+    )
+  }
 
   const updatePlayerColor = (playerId: number, colorId: string) => {
     setPlayers(
       players.map((player) => {
         if (player.id === playerId) {
-          const newColor =
-            magicColors.find((c) => c.id === colorId) || player.color;
+          const newColor = magicColors.find((c) => c.id === colorId) || player.color
           return {
             ...player,
             color: newColor,
-          };
+          }
         }
-        return player;
-      })
-    );
-    setColorDialogPlayerId(null); // Fecha o diálogo após selecionar a cor
-  };
+        return player
+      }),
+    )
+    setColorDialogPlayerId(null)
+  }
 
-  const updatePlayerCounter = (
-    playerId: number,
-    counterId: string,
-    change: number
-  ) => {
+  const updatePlayerCounter = (playerId: number, counterId: string, change: number) => {
     setPlayers((prevPlayers) => {
       return prevPlayers.map((player) => {
         if (player.id === playerId) {
-          const counterIndex = player.counters.findIndex(
-            (c) => c.id === counterId
-          );
+          const counterIndex = player.counters.findIndex((c) => c.id === counterId)
           if (counterIndex === -1) {
             return {
               ...player,
-              counters: [...player.counters, { id: counterId, value: change }],
-            };
+              counters: [...player.counters, { id: counterId, value: Math.max(0, change) }],
+            }
           } else {
-            const newCounters = [...player.counters];
+            const newCounters = [...player.counters]
             newCounters[counterIndex] = {
               ...newCounters[counterIndex],
               value: Math.max(0, newCounters[counterIndex].value + change),
-            };
-            return { ...player, counters: newCounters };
+            }
+            return { ...player, counters: newCounters }
           }
         }
-        return player;
-      });
-    });
-  };
+        return player
+      })
+    })
+  }
 
   const addPlayer = () => {
-    if (players.length < 10) {
-      const newPlayerId = players.length + 1;
-      const colorIndex = (newPlayerId - 1) % magicColors.length;
+    if (players.length < 12) {
+      const newPlayerId = Math.max(...players.map((p) => p.id), 0) + 1
+      const colorIndex = players.length % magicColors.length
 
       setPlayers([
         ...players,
@@ -345,15 +404,15 @@ export default function MagicCounter({
           color: magicColors[colorIndex],
           counters: [],
         },
-      ]);
+      ])
     }
-  };
+  }
 
   const removePlayer = () => {
     if (players.length > 2) {
-      setPlayers(players.slice(0, -1));
+      setPlayers(players.slice(0, -1))
     }
-  };
+  }
 
   const resetGame = () => {
     setPlayers(
@@ -361,239 +420,259 @@ export default function MagicCounter({
         ...player,
         life: startingLife,
         counters: [],
-      }))
-    );
-  };
+      })),
+    )
+  }
 
   const toggleCounter = (counterId: string) => {
     setActiveCounters((current) =>
-      current.includes(counterId)
-        ? current.filter((id) => id !== counterId)
-        : [...current, counterId]
-    );
-  };
+      current.includes(counterId) ? current.filter((id) => id !== counterId) : [...current, counterId],
+    )
+  }
+
+  // Layout responsivo baseado no número de jogadores
+  const getGridLayout = () => {
+    if (players.length <= 2) return "grid-cols-1 gap-2"
+    if (players.length <= 4) return "grid-cols-2 gap-2"
+    if (players.length <= 6) return "grid-cols-2 gap-1"
+    if (players.length <= 9) return "grid-cols-3 gap-1"
+    return "grid-cols-3 gap-1"
+  }
 
   return (
-    <div className="container max-w-4xl mx-auto py-4 min-h-screen flex flex-col">
-      <GameHeader title="Magic: The Gathering">
-        <div className="flex justify-between items-center gap-4">
+    <div className="container max-w-lg mx-auto py-2 min-h-screen flex flex-col bg-background">
+      {/* <GameHeader title="Magic: The Gathering">
+        <div className="flex justify-between items-center gap-2">
+          <Button variant="ghost" size="icon" onClick={() => setTheme(theme === "dark" ? "light" : "dark")}>
+            {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+          </Button>
+        </div>
+      </GameHeader> */}
+
+      <GameHeader title="Magic The Gathering">
           <Button
             variant="ghost"
             size="icon"
             onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
           >
             {theme === "dark" ? (
-              <Sun className="h-5 w-5" />
+              <Sun className="h-3 w-3" />
             ) : (
-              <Moon className="h-5 w-5" />
+              <Moon className="h-3 w-3" />
             )}
           </Button>
-        </div>
       </GameHeader>
 
-      <div className="mb-4">
-        <div className="grid grid-cols-2 gap-2 mb-4">
+      {/* Controles de Jogo Compactos */}
+      <div className="mb-3 space-y-2">
+        <div className="grid grid-cols-2 gap-2">
           <Button
             variant={gameMode === "standard" ? "default" : "outline"}
+            size="sm"
             onClick={() => {
-              onGameModeChange("standard");
-              onStartingLifeChange(20);
+              onGameModeChange("standard")
+              onStartingLifeChange(20)
             }}
           >
-            Standard (20 vida)
+            Standard (20)
           </Button>
           <Button
             variant={gameMode === "commander" ? "default" : "outline"}
+            size="sm"
             onClick={() => {
-              onGameModeChange("commander");
-              onStartingLifeChange(40);
+              onGameModeChange("commander")
+              onStartingLifeChange(40)
             }}
           >
-            Commander (40 vida)
+            Commander (40)
           </Button>
         </div>
 
-        {gameMode === "standard" && (
-          <div className="grid grid-cols-5 gap-2">
-            {[20, 30, 40, 50, 60].map((life) => (
-              <Button
-                key={life}
-                variant={startingLife === life ? "default" : "outline"}
-                onClick={() => onStartingLifeChange(life)}
-              >
-                {life}
-              </Button>
-            ))}
-          </div>
-        )}
+        <div className="flex justify-center items-center gap-2">
+          <Button variant="outline" size="sm" onClick={addPlayer} disabled={players.length >= 12}>
+            <Plus className="h-3 w-3 mr-1" /> Jogador
+          </Button>
+          <Button variant="outline" size="sm" onClick={removePlayer} disabled={players.length <= 2}>
+            <Minus className="h-3 w-3 mr-1" /> Remover
+          </Button>
+          <Button variant="outline" size="sm" onClick={resetGame}>
+            <RotateCcw className="h-3 w-3 mr-1" /> Reset
+          </Button>
+          <Button variant="outline" size="sm" onClick={() => setShowCounterSettings(true)}>
+            <Settings className="h-3 w-3" />
+          </Button>
+        </div>
       </div>
 
-      <Tabs
-        defaultValue="counter"
-        className="flex-1 flex flex-col"
-        onValueChange={setActiveTab}
-      >
-        <TabsList className="grid grid-cols-2">
+      <Tabs defaultValue="counter" className="flex-1 flex flex-col" onValueChange={setActiveTab}>
+        <TabsList className="grid grid-cols-2 mb-3">
           <TabsTrigger value="counter">Contador</TabsTrigger>
           <TabsTrigger value="dice">Dados</TabsTrigger>
-          {/* <TabsTrigger value="turntimer">Turno Timer</TabsTrigger> */}
         </TabsList>
 
-        <TabsContent value="counter" className="flex-1 flex flex-col">
-          <div className="flex flex-wrap justify-center items-center gap-2 mb-4">
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={addPlayer}
-              disabled={players.length >= 10}
-            >
-              <Plus className="h-4 w-4 mr-1" /> Jogador
-            </Button>
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={removePlayer}
-              disabled={players.length <= 2}
-            >
-              <Minus className="h-4 w-4 mr-1" /> Jogador
-            </Button>
-            <Button variant="outline" size="sm" onClick={resetGame}>
-              Reiniciar
-            </Button>
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() => setShowCounterSettings(true)}
-            >
-              Marcadores
-              {/* <Settings className="h-5 w-5" /> */}
-            </Button>
-          </div>
-
-          <div
-            // className={cn(
-            //   "grid gap-4 flex-1",
-            //   players.length <= 2 ? "grid-cols-1" : players.length <= 4 ? "grid-cols-2" : "grid-cols-3",
-            // )}
-            className="flex flex-col justify-center gap-4"
-          >
+        <TabsContent value="counter" className="flex-1">
+          {/* Widget Central - Todos os Jogadores Visíveis */}
+          <div className={cn("grid", getGridLayout(), "h-full")}>
             {players.map((player) => (
               <motion.div
                 key={player.id}
-                initial={{ opacity: 0, scale: 0.8 }}
+                initial={{ opacity: 0, scale: 0.9 }}
                 animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.8 }}
-                className="rounded-lg p-4 flex flex-col items-center relative"
+                className="rounded-lg p-2 flex flex-col relative min-h-[180px]"
                 style={{
-                  background:
-                    typeof player.color.color === "string"
-                      ? player.color.color
-                      : player.color.color,
+                  background: typeof player.color.color === "string" ? player.color.color : player.color.color,
                   color: player.color.textColor,
                 }}
               >
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  className="absolute top-2 right-2"
-                  onClick={() => setColorDialogPlayerId(player.id)}
-                >
-                  <Palette className="h-4 w-4" />
-                </Button>
+                {/* Header com nome e controles */}
+                <div className="flex justify-between items-center mb-2">
+                  <Input
+                    value={player.name}
+                    onChange={(e) => updatePlayerName(player.id, e.target.value)}
+                    className="text-xs font-bold bg-transparent border-none p-0 h-auto flex-1"
+                    style={{ color: player.color.textColor }}
+                  />
+                  <div className="flex gap-1">
+                    {gameMode === "commander" && (
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        className="h-5 w-5"
+                        onClick={() => setCommanderDialogPlayerId(player.id)}
+                      >
+                        <User className="h-3 w-3" />
+                      </Button>
+                    )}
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      className="h-5 w-5"
+                      onClick={() => setColorDialogPlayerId(player.id)}
+                    >
+                      <Palette className="h-3 w-3" />
+                    </Button>
+                  </div>
+                </div>
 
-                <Input
-                  value={player.name}
-                  onChange={(e) => updatePlayerName(player.id, e.target.value)}
-                  className="text-xl font-bold text-center bg-transparent border-none mb-2"
-                />
-
-                {gameMode === "commander" && (
-                  <div className="space-y-2 mb-4 w-full">
-                    <Input
-                      value={player.commander1 || ""}
-                      onChange={(e) =>
-                        updatePlayerCommander(player.id, 1, e.target.value)
-                      }
-                      className="text-sm text-center bg-transparent border-none"
-                      placeholder="Nome do Comandante"
-                    />
-                    <Input
-                      value={player.commander2 || ""}
-                      onChange={(e) =>
-                        updatePlayerCommander(player.id, 2, e.target.value)
-                      }
-                      className="text-sm text-center bg-transparent border-none"
-                      placeholder="Segundo Comandante (opcional)"
-                    />
+                {/* Comandantes (se modo Commander) */}
+                {gameMode === "commander" && (player.commander1 || player.commander2) && (
+                  <div className="mb-2">
+                    {player.commander1 && <div className="text-xs opacity-80 truncate">{player.commander1}</div>}
+                    {player.commander2 && <div className="text-xs opacity-80 truncate">{player.commander2}</div>}
                   </div>
                 )}
 
-                {/* Contadores */}
-                <div className="grid grid-cols-2 gap-2 w-full mb-4">
-                  {counterTypes
-                    .filter((counter) => activeCounters.includes(counter.id))
-                    .map((counter) => (
-                      <div
-                        key={counter.id}
-                        className="flex flex-col items-center bg-black/10 rounded-lg p-2"
-                      >
-                        <div className="text-xs mb-1 flex items-center gap-1">
-                          {counter.icon} {counter.name}
-                        </div>
-                        <div className="flex items-center gap-1">
-                          <Button
-                            variant="ghost"
-                            size="icon"
-                            className="h-6 w-6"
-                            onClick={() =>
-                              updatePlayerCounter(player.id, counter.id, -1)
-                            }
-                          >
-                            <Minus className="h-3 w-3" />
-                          </Button>
-                          <span className="text-lg font-medium w-6 text-center">
-                            {player.counters.find((c) => c.id === counter.id)
-                              ?.value || 0}
-                          </span>
-                          <Button
-                            variant="ghost"
-                            size="icon"
-                            className="h-6 w-6"
-                            onClick={() =>
-                              updatePlayerCounter(player.id, counter.id, 1)
-                            }
-                          >
-                            <Plus className="h-3 w-3" />
-                          </Button>
-                        </div>
-                      </div>
-                    ))}
-                </div>
+                {/* Vida - Elemento Central */}
+                <div className="flex-1 flex flex-col justify-center items-center">
+                  <div className="flex items-center justify-center gap-2 mb-2">
+                    <Button
+                      variant="outline"
+                      size="icon"
+                      className="h-7 w-7 bg-background/20 border-background/30"
+                      onClick={() => updatePlayerLife(player.id, -1)}
+                    >
+                      <Minus className="h-3 w-3" />
+                    </Button>
 
-                <div className="flex items-center justify-center gap-4 mb-2">
-                  <Button
-                    variant="outline"
-                    size="icon"
-                    className="h-12 w-12 bg-background/20"
-                    onClick={() => updatePlayerLife(player.id, -1)}
-                  >
-                    <Minus className="h-6 w-6" />
-                  </Button>
+                    <div className="flex flex-col items-center">
+                      <Heart className="h-4 w-4 text-red-500 mb-1" />
+                      <span className="text-xl font-bold">{player.life}</span>
+                    </div>
 
-                  <div className="flex items-center gap-2">
-                    <Heart className="h-8 w-8 text-red-500" />
-                    <span className="text-4xl font-bold">{player.life}</span>
+                    <Button
+                      variant="outline"
+                      size="icon"
+                      className="h-7 w-7 bg-background/20 border-background/30"
+                      onClick={() => updatePlayerLife(player.id, 1)}
+                    >
+                      <Plus className="h-3 w-3" />
+                    </Button>
                   </div>
 
-                  <Button
-                    variant="outline"
-                    size="icon"
-                    className="h-12 w-12 bg-background/20"
-                    onClick={() => updatePlayerLife(player.id, 1)}
-                  >
-                    <Plus className="h-6 w-6" />
-                  </Button>
+                  {/* Botões de vida rápida */}
+                  <div className="flex gap-1 mb-2">
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      className="h-5 px-2 text-xs bg-background/20 border-background/30"
+                      onClick={() => updatePlayerLife(player.id, -5)}
+                    >
+                      -5
+                    </Button>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      className="h-5 px-2 text-xs bg-background/20 border-background/30"
+                      onClick={() => updatePlayerLife(player.id, 5)}
+                    >
+                      +5
+                    </Button>
+                  </div>
                 </div>
+
+                {/* Contadores - Todos Visíveis */}
+                {activeCounters.length > 0 && (
+                  <div className="space-y-1">
+                    {counterTypes
+                      .filter((counter) => activeCounters.includes(counter.id))
+                      .map((counter) => {
+                        const counterValue = player.counters.find((c) => c.id === counter.id)?.value || 0
+                        if (counterValue === 0) return null
+                        return (
+                          <div
+                            key={counter.id}
+                            className="flex items-center justify-between bg-black/10 rounded px-2 py-1"
+                          >
+                            <div className="flex items-center gap-1">
+                              {counter.icon}
+                              <span className="text-xs">
+                                {counter.name}: {counterValue}
+                              </span>
+                            </div>
+                            <div className="flex gap-1">
+                              <Button
+                                variant="ghost"
+                                size="icon"
+                                className="h-4 w-4 p-0"
+                                onClick={() => updatePlayerCounter(player.id, counter.id, -1)}
+                              >
+                                <Minus className="h-2 w-2" />
+                              </Button>
+                              <Button
+                                variant="ghost"
+                                size="icon"
+                                className="h-4 w-4 p-0"
+                                onClick={() => updatePlayerCounter(player.id, counter.id, 1)}
+                              >
+                                <Plus className="h-2 w-2" />
+                              </Button>
+                            </div>
+                          </div>
+                        )
+                      })}
+
+                    {/* Botões para adicionar contadores */}
+                    <div className="flex flex-wrap gap-1">
+                      {counterTypes
+                        .filter((counter) => activeCounters.includes(counter.id))
+                        .map((counter) => {
+                          const counterValue = player.counters.find((c) => c.id === counter.id)?.value || 0
+                          if (counterValue > 0) return null
+                          return (
+                            <Button
+                              key={counter.id}
+                              variant="ghost"
+                              size="sm"
+                              className="h-5 px-1 text-xs bg-background/10 border-background/20"
+                              onClick={() => updatePlayerCounter(player.id, counter.id, 1)}
+                            >
+                              {counter.icon}
+                            </Button>
+                          )
+                        })}
+                    </div>
+                  </div>
+                )}
               </motion.div>
             ))}
           </div>
@@ -602,75 +681,95 @@ export default function MagicCounter({
         <TabsContent value="dice" className="flex-1">
           <DiceRoller />
         </TabsContent>
-        {/* <TabsContent value="turntimer" className="flex-1">
-          <TurnTimer players={[]}/>
-        </TabsContent> */}
       </Tabs>
 
-      <Dialog
-        open={colorDialogPlayerId !== null}
-        onOpenChange={() => setColorDialogPlayerId(null)}
-      >
-        <DialogContent>
+      {/* Dialog de Cores */}
+      <Dialog open={colorDialogPlayerId !== null} onOpenChange={() => setColorDialogPlayerId(null)}>
+        <DialogContent className="max-w-sm max-h-[80vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle>Escolher Cor do Deck</DialogTitle>
           </DialogHeader>
           <RadioGroup
             value={players.find((p) => p.id === colorDialogPlayerId)?.color.id}
-            onValueChange={(value) =>
-              colorDialogPlayerId &&
-              updatePlayerColor(colorDialogPlayerId, value)
-            }
-            className="grid grid-cols-3 gap-2"
+            onValueChange={(value) => colorDialogPlayerId && updatePlayerColor(colorDialogPlayerId, value)}
+            className="grid grid-cols-2 gap-2"
           >
             {magicColors.map((color) => (
               <div key={color.id} className="flex items-center space-x-2">
-                <RadioGroupItem
-                  value={color.id}
-                  id={`color-${color.id}`}
-                  className="sr-only"
-                />
+                <RadioGroupItem value={color.id} id={`color-${color.id}`} className="sr-only" />
                 <Label
                   htmlFor={`color-${color.id}`}
-                  className="flex flex-col items-center justify-center p-2 rounded-md cursor-pointer border-2 hover:border-primary"
+                  className="flex flex-col items-center justify-center p-2 rounded-md cursor-pointer border-2 hover:border-primary w-full min-h-[60px]"
                   style={{
                     background: color.color,
                     color: color.textColor,
                     borderColor:
-                      players.find((p) => p.id === colorDialogPlayerId)?.color
-                        .id === color.id
+                      players.find((p) => p.id === colorDialogPlayerId)?.color.id === color.id
                         ? "hsl(var(--primary))"
                         : "transparent",
                   }}
                 >
-                  <div className="w-8 h-8 rounded-full" />
-                  <span className="text-xs mt-1">{color.name}</span>
+                  <div className="w-4 h-4 rounded-full mb-1" />
+                  <span className="text-xs text-center">{color.name}</span>
                 </Label>
               </div>
             ))}
           </RadioGroup>
         </DialogContent>
       </Dialog>
+
+      {/* Dialog de Comandantes */}
+      <Dialog open={commanderDialogPlayerId !== null} onOpenChange={() => setCommanderDialogPlayerId(null)}>
+        <DialogContent className="max-w-sm">
+          <DialogHeader>
+            <DialogTitle>Comandantes</DialogTitle>
+          </DialogHeader>
+          <div className="space-y-4">
+            <div>
+              <Label htmlFor="commander1">Comandante Principal</Label>
+              <Input
+                id="commander1"
+                value={players.find((p) => p.id === commanderDialogPlayerId)?.commander1 || ""}
+                onChange={(e) =>
+                  commanderDialogPlayerId && updatePlayerCommander(commanderDialogPlayerId, 1, e.target.value)
+                }
+                placeholder="Nome do comandante"
+              />
+            </div>
+            <div>
+              <Label htmlFor="commander2">Segundo Comandante (opcional)</Label>
+              <Input
+                id="commander2"
+                value={players.find((p) => p.id === commanderDialogPlayerId)?.commander2 || ""}
+                onChange={(e) =>
+                  commanderDialogPlayerId && updatePlayerCommander(commanderDialogPlayerId, 2, e.target.value)
+                }
+                placeholder="Nome do segundo comandante"
+              />
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Dialog de Configuração de Contadores */}
       <Dialog open={showCounterSettings} onOpenChange={setShowCounterSettings}>
-        <DialogContent>
+        <DialogContent className="max-w-sm">
           <DialogHeader>
             <DialogTitle>Configurar Contadores</DialogTitle>
           </DialogHeader>
-          <div className="grid grid-cols-2 gap-2">
+          <div className="space-y-2">
             {counterTypes.map((counter) => (
               <div
                 key={counter.id}
                 className={cn(
-                  "flex items-center gap-2 p-2 rounded-lg cursor-pointer transition-colors",
-                  activeCounters.includes(counter.id)
-                    ? "bg-primary/20"
-                    : "bg-muted hover:bg-muted/80"
+                  "flex items-center justify-between p-2 rounded-lg cursor-pointer transition-colors",
+                  activeCounters.includes(counter.id) ? "bg-primary/20" : "bg-muted hover:bg-muted/80",
                 )}
                 onClick={() => toggleCounter(counter.id)}
               >
                 <div className="flex items-center gap-2">
                   {counter.icon}
-                  <span>{counter.name}</span>
+                  <span className="text-sm">{counter.name}</span>
                 </div>
                 <Checkbox
                   checked={activeCounters.includes(counter.id)}
@@ -681,6 +780,7 @@ export default function MagicCounter({
           </div>
         </DialogContent>
       </Dialog>
+
     </div>
-  );
+  )
 }
